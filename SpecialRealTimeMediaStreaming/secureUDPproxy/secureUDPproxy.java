@@ -1,4 +1,4 @@
-/* hjUDPproxy
+/* secureUDPproxy
  *
  * This is a very simple (transparent) UDP proxy
  * The proxy can listening on a remote source (server) UDP sender
@@ -33,7 +33,7 @@ import javax.crypto.spec.GCMParameterSpec;
 import javax.crypto.spec.IvParameterSpec;
 import javax.crypto.spec.SecretKeySpec;
 
-class hjUDPproxy {
+class secureUDPproxy {
 
     private static final int NONCE_LENGTH = 12;
     private static final int GCM_TAG_LENGTH = 128;

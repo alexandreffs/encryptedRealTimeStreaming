@@ -1,5 +1,5 @@
 /*
-* hjStreamServer.java 
+* secureStreamServer.java 
 * Streaming server: streams video frames in UDP packets
 * for clients to play in real time the transmitted movies
 */
@@ -15,7 +15,7 @@ import javax.crypto.spec.GCMParameterSpec;
 import javax.crypto.spec.IvParameterSpec;
 import javax.crypto.spec.SecretKeySpec;
 
-class hjStreamServer {
+class secureStreamServer {
 
 	private static final int NONCE_LENGTH = 12;
 	private static final int GCM_TAG_LENGTH = 128;
@@ -74,14 +74,12 @@ class hjStreamServer {
 
 		// Movies are encoded in .dat files, where each
 		// frame is encoded in a real-time sequence of MP4 frames
-		// Somewhat an FFMPEG4 playing scheme .. Dont worry
+		// Somewhat an FFMPEG4 playing scheme
 
 		// Each frame has:
 		// Short size || Long Timestamp || byte[] EncodedMP4Frame
 		// You can read (frame by frame to transmit ...
 		// But you must folow the "real-time" encoding conditions
-
-		// OK let's do it !
 
 		while (g.available() > 0) {
 
@@ -107,7 +105,7 @@ class hjStreamServer {
 
 			DatagramPacket p = new DatagramPacket(encryptedFrame, encryptedFrame.length, addr);
 
-			long t = System.nanoTime(); // what time is it?
+			long t = System.nanoTime();
 
 			// Decision about the right time to transmit
 			Thread.sleep(Math.max(0, ((time - q0) - (t - t0)) / 1000000));
