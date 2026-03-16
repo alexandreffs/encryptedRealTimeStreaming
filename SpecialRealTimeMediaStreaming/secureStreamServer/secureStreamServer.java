@@ -23,7 +23,12 @@ class secureStreamServer {
 
 	static public void main(String[] args) throws Exception {
 
-		String algorithm = "CHACHA"; // usar "AES" ou "CHACHA"
+		if (args.length != 4) {
+			System.out.println("Erro, usar: java secureStreamServer movies/cars.dat localhost 8888 <encrypt-scheme>");
+			System.exit(-1);
+		}
+
+		String algorithm = args[3]; // usar "AES" ou "CHACHA"
 
 		// Shared key between server and proxy
 		// The same bytes must be used in the proxy
@@ -52,12 +57,6 @@ class secureStreamServer {
 					0x3D, 0x3E, 0x3F, 0x40
 			};
 			key = new SecretKeySpec(keyBytes, "ChaCha20");
-		}
-
-		if (args.length != 3) {
-			System.out.println("Erro, usar: mySend <movie> <ip-multicast-address> <port>");
-			System.out.println("        or: mySend <movie> <ip-unicast-address> <port>");
-			System.exit(-1);
 		}
 
 		int size;
@@ -110,7 +109,7 @@ class secureStreamServer {
 			// Decision about the right time to transmit
 			Thread.sleep(Math.max(0, ((time - q0) - (t - t0)) / 1000000));
 
-			// send datagram (udp packet) w/ payload frame)
+			// send datagram (udp packet) w/ payload frame
 			// Frames sent encrypted
 
 			s.send(p);

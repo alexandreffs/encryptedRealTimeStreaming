@@ -19,6 +19,7 @@ A custom Deterministic Pseudorandom Generator (DPRG) based on HMAC-SHA256 genera
 ## How to Test
 
 The system consists of three components:
+
 1. secureStreamServer – reads the .dat movie file and sends encrypted frames via UDP
 2. secureUDPproxy – receives the encrypted stream, decrypts it, and forwards it
 3. VLC Media Player – receives the decrypted stream and plays the video
@@ -26,8 +27,10 @@ The system consists of three components:
 The pipeline is: StreamServer → UDP → Proxy → UDP → VLC
 
 ### Steps:
+
 1. Open VLC and go to Media -> Open Network Stream
 2. Enter udp://@:7777 and hit play
-3. Compile and run secureUDPproxy
-4. In a separate terminal secureStreamServer with java hjStreamServer movie.dat localhost 8888
-5. Go to VLC and enjoy
+3. Choose either CHACHA or AES for the encryption scheme
+4. Compile and run secureUDPproxy with java secureUDPproxy \<encrypt-scheme\> or prgUDPproxy with java prgUDPproxy
+5. In a separate terminal secureStreamServer with java secureStreamServer movies/cars.dat localhost 8888 \<encrypt-scheme\> or prgStreamServer with java prgStreamServer movies/cars.dat localhost 8888
+6. Go to VLC and enjoy

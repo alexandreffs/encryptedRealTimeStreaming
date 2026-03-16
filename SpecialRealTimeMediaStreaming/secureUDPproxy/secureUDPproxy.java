@@ -40,7 +40,12 @@ class secureUDPproxy {
 
     public static void main(String[] args) throws Exception {
 
-        String algorithm = "CHACHA"; // ou "CHACHA"
+        if (args.length != 1) {
+            System.out.println("Erro, usar: java secureUDPproxy <encrypt-scheme>");
+            System.exit(-1);
+        }
+
+        String algorithm = args[0]; // usar "CHACHA "ou "AES"
 
         // Shared key between server and proxy
         // The same bytes must be used in the server
